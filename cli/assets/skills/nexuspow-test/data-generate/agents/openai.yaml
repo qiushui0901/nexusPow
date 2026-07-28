@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nexuspow Test Input Collector"
+  short_description: "Collect required test inputs for checklist execution"
+  default_prompt: "根据 docs/checklist.md 向用户收集必要测试输入，只将脱敏摘要写入 docs/qa-report.md。"

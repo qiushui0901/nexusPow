@@ -1,0 +1,5 @@
+[mcp_servers.nexus]
+url = "NEXUS_MCP_URL_PLACEHOLDER"
+env_http_headers = { "X-API-Key" = "NEXUS_API_KEY" }
+startup_timeout_sec = 20
+tool_timeout_sec = 120

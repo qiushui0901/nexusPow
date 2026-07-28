@@ -1,0 +1,26 @@
+{
+  "repos": [
+    {
+      "name": "Example API",
+      "url": "https://github.com/example/api-service.git",
+      "type": "service",
+      "description": "Example backend service",
+      "tags": ["backend", "api"]
+    },
+    {
+      "name": "Example Web App",
+      "url": "https://github.com/example/web-app.git",
+      "type": "frontend",
+      "description": "Example frontend application",
+      "tags": ["frontend", "web"]
+    }
+  ],
+  "wikis": [
+    {
+      "name": "Example Docs",
+      "url": "https://github.com/example/project-docs.git",
+      "type": "docs",
+      "description": "Example project documentation"
+    }
+  ]
+}

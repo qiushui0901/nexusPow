@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "nexus": {
+      "url": "NEXUS_MCP_URL_PLACEHOLDER",
+      "headers": {
+        "X-API-Key": "${env:NEXUS_API_KEY}"
+      }
+    }
+  }
+}

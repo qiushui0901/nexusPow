@@ -1,0 +1,43 @@
+{
+  "name": "nexuspow",
+  "version": "0.1.0",
+  "description": "Local-first CLI for initializing agent-ready development workspaces",
+  "type": "module",
+  "bin": {
+    "nexuspow": "bin/nexuspow.mjs"
+  },
+  "files": [
+    "bin/",
+    "assets/",
+    "src/",
+    "!src/**/*.test.ts"
+  ],
+  "scripts": {
+    "dev": "bun run src/index.tsx",
+    "start": "bun run src/index.tsx",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@opentui/core": "^0.1.99",
+    "@opentui/react": "^0.1.99"
+  },
+  "optionalDependencies": {
+    "@opentui/core-darwin-arm64": "^0.1.99",
+    "@opentui/core-darwin-x64": "^0.1.99",
+    "@opentui/core-linux-arm64": "^0.1.99",
+    "@opentui/core-linux-x64": "^0.1.99"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "bun-types": "^1.3.13",
+    "react": "^19.1.0",
+    "typescript": "^5.8.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}
