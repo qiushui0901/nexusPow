@@ -58,6 +58,59 @@ function writeCodexMcpConfig(workspacePath: string): string | undefined {
   return "appended without overwriting existing config";
 }
 
+function writeOpenCodeMcpConfig(workspacePath: string): string | undefined {
+  const dest = resolve(workspacePath, ".opencode", "opencode.json");
+  const nexusConfig = renderNexusTemplate("opencode.json");
+  if (!existsSync(dest)) {
+    writeFileSync(dest, `${nexusConfig}\n`, "utf-8");
+    return;
+  }
+  return mergeNexusSection(dest, "mcp", nexusConfig);
+}
+
+function writeClaudeMcpConfig(workspacePath: string): string | undefined {
+  const dest = resolve(workspacePath, ".mcp.json");
+  const nexusConfig = renderNexusTemplate("claude-mcp.json");
+  if (!existsSync(dest)) {
+    writeFileSync(dest, `${nexusConfig}\n`, "utf-8");
+    return;
+  }
+  return mergeNexusSection(dest, "mcpServers", nexusConfig);
+}
+
+function mergeNexusSection(dest: string, topKey: string, rendered: string): string {
+  let existing: unknown;
+  try {
+    existing = JSON.parse(readFileSync(dest, "utf-8"));
+  } catch {
+    return "already exists; merge NEXUS manually (existing config is not valid JSON)";
+  }
+  if (existing === null || typeof existing !== "object" || Array.isArray(existing)) {
+    return "already exists; merge NEXUS manually";
+  }
+  const root = existing as Record<string, unknown>;
+  const top = root[topKey];
+  if (top !== null && typeof top === "object" && !Array.isArray(top)
+      && (top as Record<string, unknown>).nexus !== undefined) {
+    return "already configured";
+  }
+  mergeDeep(root, JSON.parse(rendered) as Record<string, unknown>);
+  writeFileSync(dest, `${JSON.stringify(root, null, 2)}\n`, "utf-8");
+  return "merged without overwriting existing config";
+}
+
+function mergeDeep(target: Record<string, unknown>, source: Record<string, unknown>): void {
+  for (const [key, value] of Object.entries(source)) {
+    const current = target[key];
+    if (value !== null && typeof value === "object" && !Array.isArray(value)
+        && current !== null && typeof current === "object" && !Array.isArray(current)) {
+      mergeDeep(current as Record<string, unknown>, value as Record<string, unknown>);
+    } else {
+      target[key] = value;
+    }
+  }
+}
+
 export function buildWorkspaceTasks(selectedRepos: CatalogItem[], selectedWikis: CatalogItem[]): TaskStatus[] {
   const tasks: TaskStatus[] = [
     { name: "Validate runtime assets", status: "pending" },
@@ -71,6 +124,9 @@ export function buildWorkspaceTasks(selectedRepos: CatalogItem[], selectedWikis:
     { name: "Copy Cursor MCP config", status: "pending" },
     { name: "Ensure .codex directory", status: "pending" },
     { name: "Write Codex MCP config", status: "pending" },
+    { name: "Ensure .opencode directory", status: "pending" },
+    { name: "Write OpenCode MCP config", status: "pending" },
+    { name: "Write Claude Code MCP config", status: "pending" },
     { name: "Create CLAUDE.md symlink", status: "pending" },
   ];
   for (const target of buildCloneTargets(selectedRepos)) tasks.push({ name: cloneTaskName(target), status: "pending" });
@@ -133,6 +189,9 @@ export async function initializeWorkspace(options: InitWorkspaceOptions, onTaskU
     runTask(() => writeCursorMcpConfig(workspacePath));
     runTask(() => ensureDir(resolve(workspacePath, ".codex")));
     runTask(() => writeCodexMcpConfig(workspacePath));
+    runTask(() => ensureDir(resolve(workspacePath, ".opencode")));
+    runTask(() => writeOpenCodeMcpConfig(workspacePath));
+    runTask(() => writeClaudeMcpConfig(workspacePath));
     runTask(() => {
       const dest = resolve(workspacePath, "CLAUDE.md");
       if (existsSync(dest)) throw new Error(`${dest} already exists; refusing to overwrite`);

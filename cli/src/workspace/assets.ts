@@ -56,6 +56,8 @@ export function validateRuntimeAssets(): void {
     assetPath("templates", "MEMORY.md"),
     assetPath("templates", "cursor-mcp.json"),
     assetPath("templates", "codex-mcp.toml"),
+    assetPath("templates", "opencode.json"),
+    assetPath("templates", "claude-mcp.json"),
     assetPath("skills"),
     assetPath("examples", "catalog.json"),
   ];
