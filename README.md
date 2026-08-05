@@ -74,6 +74,9 @@ nexuspow init ~/workspaces/my-project
     mcp.json
   .codex/
     config.toml
+  .opencode/
+    opencode.json
+  .mcp.json
   docs/
     .gitkeep
   .agents/
@@ -110,12 +113,13 @@ nexuspow init ~/workspaces/my-project
 
 - 不读取 catalog 文件
 - 不 clone 仓库
-- 不覆盖已有的 `AGENTS.md`、`MEMORY.md`、`.agents/skills`、`.claude/skills`、`.cursor/mcp.json` 或 `CLAUDE.md`
+- 不覆盖已有的 `AGENTS.md`、`MEMORY.md`、`.agents/skills`、`.claude/skills`、`.cursor/mcp.json`、`.opencode/opencode.json`、`.mcp.json` 或 `CLAUDE.md`
 - 已有 `.codex/config.toml` 时只追加缺失的 `[mcp_servers.nexus]`，保留其他配置
+- 已有 `.opencode/opencode.json` 或 `.mcp.json` 时只合并缺失的 `mcp.nexus` / `mcpServers.nexus`，保留其他配置
 
 ## NEXUS 团队知识服务
 
-`nexuspow init` 会同时为 Cursor 和 Codex 生成 NEXUS MCP 配置，让同一工作区中的 Agent 优先查询组内共享的需求、代码和 Wiki 证据。
+`nexuspow init` 会同时为 Cursor、Codex、OpenCode 和 Claude Code 生成 NEXUS MCP 配置，让同一工作区中的 Agent 优先查询组内共享的需求、代码和 Wiki 证据。
 
 初始化前配置环境变量：
 
@@ -126,7 +130,7 @@ export NEXUS_PROJECT_ID='example-service'        # 建议
 export NEXUS_VERSION='2026.07'                   # 建议
 ```
 
-API Key 不会写入工作区；Cursor 和 Codex 配置都只引用 `NEXUS_API_KEY` 环境变量。完整说明见：
+API Key 不会写入工作区；Cursor、Codex、OpenCode 和 Claude Code 配置都只引用 `NEXUS_API_KEY` 环境变量。完整说明见：
 
 - [NEXUS MCP 快速接入](./docs/nexus-mcp-quickstart.md)
 - [nexuspow × NEXUS 集成方案](./docs/nexuspow-nexus-integration.md)
